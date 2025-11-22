@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Subscription Manager - Project Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #101828;
+            --color-text: #d0d5dd;
+            --color-header: #ffffff;
+            --color-column-bg: #1d2939;
+            --color-column-header: #98a2b3;
+            --color-card-bg: #2b3b4f;
+            --color-card-border: #344054;
+            --color-shadow: rgba(0, 0, 0, 0.2);
+            --font-main: 'Inter', sans-serif;
+        }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: 2.5rem;
+            overflow-x: auto;
+        }
+        h1 {
+            text-align: center;
+            color: var(--color-header);
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .project-board {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            padding-bottom: 1.5rem;
+        }
+        .board-column {
+            background-color: var(--color-column-bg);
+            border-radius: 12px;
+            min-width: 320px;
+            width: 320px;
+            border: 1px solid var(--color-card-border);
+            box-shadow: 0 4px 6px -1px var(--color-shadow);
+        }
+        .column-title {
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 1rem 1.25rem;
+            color: var(--color-column-header);
+            border-bottom: 1px solid var(--color-card-border);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .cards-container {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .card {
+            background-color: var(--color-card-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid var(--color-card-border);
+            box-shadow: 0 1px 2px 0 var(--color-shadow);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px var(--color-shadow), 0 4px 6px -4px var(--color-shadow);
+        }
+        .card-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #f2f4f7;
+        }
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 0.75rem;
+        }
+        .tag-planned { background-color: #0c1b39; color: #7ab3cc; border: 1px solid #2a4a7b;}
+        .tag-roadmap { background-color: #3e1c33; color: #e47db4; border: 1px solid #7a3a6b;}
+        .tag-completed { background-color: #1b392d; color: #6ce9a6; border: 1px solid #3a7a5e;}
+        ::-webkit-scrollbar {
+            height: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1d2939;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #344054;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475467;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Subscription Management System - Project Board</h1>
+
+    <div class="project-board">
+
+        <!-- Key Features Column -->
+        <div class="board-column">
+            <h2 class="column-title">✨ Key Features</h2>
+            <div class="cards-container">
+                <div class="card" title="Manage customer profiles, contacts, and payment methods.">
+                    <div class="card-content"><p>Customer Management</p></div>
+                </div>
+                <div class="card" title="Handle activation, renewal, modification, and cancellation.">
+                    <div class="card-content"><p>Subscription Lifecycle</p></div>
+                </div>
+                <div class="card" title="Automate recurring billing and invoice generation.">
+                    <div class="card-content"><p>Billing & Invoicing</p></div>
+                </div>
+                <div class="card" title="Track deferred revenue and ensure compliance.">
+                    <div class="card-content"><p>Revenue Recognition</p></div>
+                </div>
+                <div class="card" title="Automate handling of overdue payments.">
+                    <div class="card-content"><p>Dunning Management</p></div>
+                </div>
+                 <div class="card" title="Analyze MRR, ARR, churn, and other key metrics.">
+                    <div class="card-content"><p>Financial Reporting</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2 (Planned) Column -->
+        <div class="board-column">
+            <h2 class="column-title">🎯 Phase 2 (Planned)</h2>
+            <div class="cards-container">
+                <div class="card" title="For external system integration.">
+                    <div class="card-content"><p>SSIS Packages for ETL</p></div>
+                     <div class="tag tag-planned">Planned</div>
+                </div>
+                <div class="card" title="To schedule recurring billing, dunning, and revenue recognition.">
+                    <div class="card-content"><p>SQL Agent Jobs for automation</p></div>
+                     <div class="tag tag-planned">Planned</div>
+                </div>
+                <div class="card" title="Implement role-based access control.">
+                    <div class="card-content"><p>Security Layer (RBAC)</p></div>
+                     <div class="tag tag-planned">Planned</div>
+                </div>
+                <div class="card" title="For mass inserting and updating data.">
+                    <div class="card-content"><p>Bulk Operations Procedures</p></div>
+                     <div class="tag tag-planned">Planned</div>
+                </div>
+                <div class="card" title="For deeper customer behavior insights.">
+                    <div class="card-content"><p>Advanced Analytics (Cohort Analysis)</p></div>
+                     <div class="tag tag-planned">Planned</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3 (Roadmap) Column -->
+        <div class="board-column">
+            <h2 class="column-title">🔮 Phase 3 (Roadmap)</h2>
+            <div class="cards-container">
+                <div class="card" title="Expose functionality via a REST API.">
+                    <div class="card-content"><p>API Integration Layer (CLR)</p></div>
+                    <div class="tag tag-roadmap">Roadmap</div>
+                </div>
+                <div class="card" title="Handle transactions in different currencies.">
+                    <div class="card-content"><p>Multi-currency Support</p></div>
+                    <div class="tag tag-roadmap">Roadmap</div>
+                </div>
+                <div class="card" title="Implement metered billing.">
+                    <div class="card-content"><p>Usage-based Billing</p></div>
+                    <div class="tag tag-roadmap">Roadmap</div>
+                </div>
+                <div class="card" title="Support for coupon codes and promotions.">
+                    <div class="card-content"><p>Advanced Discounting Engine</p></div>
+                    <div class="tag tag-roadmap">Roadmap</div>
+                </div>
+                <div class="card" title="Track partner commissions.">
+                    <div class="card-content"><p>Affiliate Management Module</p></div>
+                    <div class="tag tag-roadmap">Roadmap</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completed Column -->
+        <div class="board-column">
+            <h2 class="column-title">✅ Completed</h2>
+            <div class="cards-container">
+                <div class="card" title="A robust and scalable database structure.">
+                    <div class="card-content"><p>Normalized schema design (3NF)</p></div>
+                    <div class="tag tag-completed">Completed</div>
+                </div>
+                <div class="card" title="Encapsulated business logic for reliability.">
+                    <div class="card-content"><p>Complex stored procedures (10+)</p></div>
+                    <div class="tag tag-completed">Completed</div>
+                </div>
+                <div class="card" title="Ensures fast query performance.">
+                    <div class="card-content"><p>Performance indexing strategy</p></div>
+                    <div class="tag tag-completed">Completed</div>
+                </div>
+                <div class="card" title="Handles complex financial calculations accurately.">
+                    <div class="card-content"><p>Proration & Revenue Recognition Logic</p></div>
+                    <div class="tag tag-completed">Completed</div>
+                </div>
+                 <div class="card" title="Pre-aggregated data for fast reporting.">
+                    <div class="card-content"><p>Materialized views for reporting</p></div>
+                    <div class="tag tag-completed">Completed</div>
+                </div>
+            </div>
+
+    </div>
+
+</body>
+</html>
